@@ -6,9 +6,9 @@
   <a href="https://pa-interp.github.io/riboloop/"><img src="https://pa-interp.github.io/riboloop/brand/badges/page.svg" alt="Project page: open" height="24"></a>
   <a href="https://riboloop-demo.hf.space"><img src="https://pa-interp.github.io/riboloop/brand/badges/demo.svg" alt="Demo: try it" height="24"></a>
   <a href="https://pa-interp.github.io/riboloop/"><img src="https://pa-interp.github.io/riboloop/brand/badges/paper.svg" alt="Paper: coming soon" height="24"></a>
-  <a href="https://github.com/mbzuai-pai/RiboLoop"><img src="https://pa-interp.github.io/riboloop/brand/badges/code.svg" alt="Code: coming soon" height="24"></a>
-  <a href="https://huggingface.co/collections/mbzuai-pai-lab/riboloop-foundation-models-6b0728d48b18b4207d600c42"><img src="https://pa-interp.github.io/riboloop/brand/badges/models.svg" alt="Models: coming soon" height="24"></a>
-  <a href="https://huggingface.co/collections/mbzuai-pai-lab/riboloop-benchmark-datasets-6b0728d955f90e6d55059fa3"><img src="https://pa-interp.github.io/riboloop/brand/badges/datasets.svg" alt="Datasets: coming soon" height="24"></a>
+  <a href="https://github.com/mbzuai-pai/RiboLoop"><img src="https://pa-interp.github.io/riboloop/brand/badges/code.svg" alt="Code: GitHub" height="24"></a>
+  <a href="https://huggingface.co/collections/mbzuai-pai-lab/riboloop-foundation-models-6b0728d48b18b4207d600c42"><img src="https://pa-interp.github.io/riboloop/brand/badges/models.svg" alt="Models: Hugging Face" height="24"></a>
+  <a href="https://huggingface.co/collections/mbzuai-pai-lab/riboloop-benchmark-datasets-6b0728d955f90e6d55059fa3"><img src="https://pa-interp.github.io/riboloop/brand/badges/datasets.svg" alt="Datasets: Hugging Face" height="24"></a>
 </p>
 <!-- /riboloop:header -->
 
@@ -33,7 +33,7 @@ repositories for evaluation and interpretation.
 | [SAEFlow](https://github.com/mbzuai-pai/saeflow) | The streaming SAE training library used by RiboLoop-SAE |
 | [Models and datasets](https://huggingface.co/mbzuai-pai-lab) | Four foundation models, eleven SAEs, benchmark data, SAE sequences and concepts |
 
-[Models](#models) · [Installation](#installation) · [Quick start](#quick-start) · [Usage](#usage) · [Collections](#collections) · [Data](#data) · [Cookbooks](#cookbooks) · [License](#license)
+[Models](#models) · [Installation](#installation) · [Quick start](#quick-start) · [Usage](#usage) · [Data](#data) · [Cookbooks](#cookbooks) · [License](#license) · [Resources](#project-resources)
 
 ## Models
 
@@ -50,9 +50,6 @@ the smallest and fastest; start with it to try things out. Weights load in float
 
 ## Installation
 
-Authenticate for code access with `gh auth login` and `gh auth setup-git`.
-Use `hf auth login` for the model and dataset repositories.
-
 Python 3.10 or newer with PyTorch 2.6 or newer for your hardware, then:
 
 ```bash
@@ -61,7 +58,7 @@ cd RiboLoop
 python -m pip install -e .
 ```
 
-The models work with transformers 4.57.6 and 5.x. Run `hf auth login` with an account that has access to the weights.
+The models work with transformers 4.57.6 and 5.x.
 
 ## Quick start
 
@@ -142,13 +139,6 @@ head reads, what it predicts, what it was trained on and the scores recorded at 
 vector per nucleotide take `embeddings.token_embeddings[i][embeddings.nucleotide_mask[i]]`. `list_heads()` lists
 every head, and the card of the heads repository has the table of tasks and scores.
 
-## Collections
-
-- [Foundation models (4)](https://huggingface.co/collections/mbzuai-pai-lab/riboloop-foundation-models-6b0728d48b18b4207d600c42)
-- [Sparse autoencoders (11)](https://huggingface.co/collections/mbzuai-pai-lab/riboloop-sparse-autoencoders-6b0728d5ab380775445fd420)
-- [Benchmark datasets (7)](https://huggingface.co/collections/mbzuai-pai-lab/riboloop-benchmark-datasets-6b0728d955f90e6d55059fa3)
-- [SAE sequences and concepts (2)](https://huggingface.co/collections/mbzuai-pai-lab/riboloop-sae-datasets-6b0728db37477c9c532573ce)
-
 ## Data
 
 - [Benchmark datasets](https://github.com/mbzuai-pai/RiboLoop-Bench/blob/main/docs/user/datasets.md): RNAGym,
@@ -182,3 +172,17 @@ The code is released under the [PolyForm Noncommercial License 1.0.0](LICENSE), 
 Code adapted from RNA-FM and dvlt is listed in [NOTICE](NOTICE), with the license texts in
 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md). The model weights are released under CC BY-NC 4.0 (see each
 Hugging Face card).
+
+<!-- riboloop:resources (made by the RiboLoop brand kit; change release/pieces.json there, not this block) -->
+## Project resources
+
+| Resource | Where |
+|---|---|
+| Project page | [pa-interp.github.io/riboloop](https://pa-interp.github.io/riboloop/) |
+| Demo | [riboloop-demo.hf.space](https://riboloop-demo.hf.space) |
+| Paper | coming soon |
+| Code | [RiboLoop](https://github.com/mbzuai-pai/RiboLoop) (models and inference) · [RiboLoop-Bench](https://github.com/mbzuai-pai/RiboLoop-Bench) (benchmarks) · [RiboLoop-SAE](https://github.com/mbzuai-pai/RiboLoop-SAE) (sparse autoencoders) · [SAEFlow](https://github.com/mbzuai-pai/saeflow) (general SAE training) |
+| Models | [Foundation models](https://huggingface.co/collections/mbzuai-pai-lab/riboloop-foundation-models-6b0728d48b18b4207d600c42) · [Sparse autoencoders](https://huggingface.co/collections/mbzuai-pai-lab/riboloop-sparse-autoencoders-6b0728d5ab380775445fd420) · [Trained heads](https://huggingface.co/mbzuai-pai-lab/RiboLoop-Heads) |
+| Datasets | [Benchmark datasets](https://huggingface.co/collections/mbzuai-pai-lab/riboloop-benchmark-datasets-6b0728d955f90e6d55059fa3) · [SAE sequences and concepts](https://huggingface.co/collections/mbzuai-pai-lab/riboloop-sae-datasets-6b0728db37477c9c532573ce) |
+
+<!-- /riboloop:resources -->

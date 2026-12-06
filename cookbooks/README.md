@@ -6,9 +6,9 @@
   <a href="https://pa-interp.github.io/riboloop/"><img src="https://pa-interp.github.io/riboloop/brand/badges/page.svg" alt="Project page: open" height="24"></a>
   <a href="https://riboloop-demo.hf.space"><img src="https://pa-interp.github.io/riboloop/brand/badges/demo.svg" alt="Demo: try it" height="24"></a>
   <a href="https://pa-interp.github.io/riboloop/"><img src="https://pa-interp.github.io/riboloop/brand/badges/paper.svg" alt="Paper: coming soon" height="24"></a>
-  <a href="https://github.com/mbzuai-pai/RiboLoop"><img src="https://pa-interp.github.io/riboloop/brand/badges/code.svg" alt="Code: coming soon" height="24"></a>
-  <a href="https://huggingface.co/collections/mbzuai-pai-lab/riboloop-foundation-models-6b0728d48b18b4207d600c42"><img src="https://pa-interp.github.io/riboloop/brand/badges/models.svg" alt="Models: coming soon" height="24"></a>
-  <a href="https://huggingface.co/collections/mbzuai-pai-lab/riboloop-benchmark-datasets-6b0728d955f90e6d55059fa3"><img src="https://pa-interp.github.io/riboloop/brand/badges/datasets.svg" alt="Datasets: coming soon" height="24"></a>
+  <a href="https://github.com/mbzuai-pai/RiboLoop"><img src="https://pa-interp.github.io/riboloop/brand/badges/code.svg" alt="Code: GitHub" height="24"></a>
+  <a href="https://huggingface.co/collections/mbzuai-pai-lab/riboloop-foundation-models-6b0728d48b18b4207d600c42"><img src="https://pa-interp.github.io/riboloop/brand/badges/models.svg" alt="Models: Hugging Face" height="24"></a>
+  <a href="https://huggingface.co/collections/mbzuai-pai-lab/riboloop-benchmark-datasets-6b0728d955f90e6d55059fa3"><img src="https://pa-interp.github.io/riboloop/brand/badges/datasets.svg" alt="Datasets: Hugging Face" height="24"></a>
 </p>
 <!-- /riboloop:header -->
 
@@ -39,7 +39,7 @@ python -m pip install -e ".[cookbooks]"
 jupyter lab cookbooks
 ```
 
-The first run of a notebook downloads the models and heads it uses from Hugging Face (`hf auth login` with an
-account that has access). Every notebook runs on a CPU in a minute or two; a GPU is faster. The trained heads are
-described in the card of [`mbzuai-pai-lab/RiboLoop-Heads`](https://huggingface.co/mbzuai-pai-lab/RiboLoop-Heads),
-and `riboloop.heads.list_heads()` lists them from code.
+The first run of a notebook downloads the models and heads it uses from Hugging Face. Every notebook runs on a CPU
+in a minute or two; a GPU is faster. The trained heads are described in the card of
+[`mbzuai-pai-lab/RiboLoop-Heads`](https://huggingface.co/mbzuai-pai-lab/RiboLoop-Heads), and
+`riboloop.heads.list_heads()` lists them from code.
