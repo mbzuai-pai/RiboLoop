@@ -1,0 +1,14 @@
+RiboLoop includes code adapted from third-party projects:
+
+- RNA-FM (https://github.com/ml4bio/RNA-FM), commit
+  348951516e0963d22bbb33b3c9fc18c89081d38e, MIT License. Adapted primitives:
+  exact-erf GELU, LearnedPositionalEmbedding, RobertaLMHead, and the 25-token RNA
+  alphabet; see src/riboloop/{layers,constants,tokenization_riboloop}.py.
+
+- Déjà View / dvlt (https://github.com/nv-tlabs/dvlt), commit
+  134b21f2af02d98039e79ab5dd48f36dc8123c97, Apache License 2.0. The interval
+  depth-scaling design (IntervalDepthScaling / DepthScaledAttentionBlock) is
+  adapted in src/riboloop/layers.py (IntervalDepthScaling, RiboLoopBlock).
+
+The upstream repositories and model weights are not bundled. Full applicable
+license texts are retained in THIRD_PARTY_LICENSES.md.

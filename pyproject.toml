@@ -1,0 +1,81 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "riboloop"
+version = "0.1.0"
+description = "RiboLoop RNA foundation models: inference code"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "PolyForm-Noncommercial-1.0.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_LICENSES.md"]
+dependencies = [
+    "huggingface_hub>=0.34",
+    "safetensors>=0.4.3",
+    "torch>=2.6",
+    "transformers>=4.57.6,<6",
+]
+
+[project.optional-dependencies]
+dev = [
+    "mypy>=1.10",
+    "pre-commit>=3.7",
+    "ruff>=0.4",
+]
+test = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+]
+cookbooks = [
+    "jupyterlab>=4.0",
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+    "pandas>=2.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/riboloop"]
+
+[tool.ruff]
+line-length = 120
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "SIM"]
+# Tensor-shape names (B, N, C, H, Hd) and `F` (torch.nn.functional) are idiomatic in ML code.
+ignore = ["N803", "N806", "N812"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q --cov=src --cov-report=term-missing --strict-markers"
+markers = [
+    "smoke: fast import and wiring tests",
+    "slow: tests that load real models or run longer than the default suite",
+    "gpu: tests that require a real GPU",
+]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+warn_unused_configs = true
+packages = ["riboloop"]
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+# torch Tensor|None|Module typing + HF base-class attribute overrides are noisy here;
+# the rest of the package is still type-checked.
+module = ["riboloop.layers", "riboloop.modeling_riboloop"]
+disable_error_code = ["assignment", "operator", "arg-type", "union-attr", "index"]
+
+[tool.coverage.run]
+source = ["src"]
+omit = ["tests/*"]
+
+[tool.coverage.report]
+fail_under = 40
+show_missing = true
